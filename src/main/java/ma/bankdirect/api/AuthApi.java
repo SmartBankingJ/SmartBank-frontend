@@ -30,6 +30,7 @@ public final class AuthApi {
         if(!("https".equals(uri.getScheme()) || ("http".equals(uri.getScheme()) && local)) || uri.getUserInfo()!=null)
             throw new IllegalArgumentException("An HTTPS API is required outside localhost");
     }
+    String baseUrl(){return base;}
     public Result login(String username,String password){return result(send("POST","/auth/login",null,Map.of("username",username,"password",password)));}
     public Result changePassword(String token,String current,String replacement){return result(send("POST","/auth/change-password",token,Map.of("currentPassword",current,"newPassword",replacement)));}
     public String forgot(String username){JsonObject response=send("POST","/auth/forgot-password",null,Map.of("username",username));return response.has("delivery")?response.get("delivery").getAsString():"local";}

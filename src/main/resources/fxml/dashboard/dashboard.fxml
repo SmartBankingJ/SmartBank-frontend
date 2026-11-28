@@ -64,7 +64,7 @@
                         <VBox spacing="5.0">
                             <Label text="MON ESPACE CLIENT" styleClass="eyebrow"/>
                             <Label text="Tableau de bord" styleClass="page-title"/>
-                            <Label text="Session authentifiée · Soldes et opérations de démonstration" styleClass="page-subtitle"/>
+                            <Label fx:id="dashboardStatusLabel" text="Chargement de vos comptes…" styleClass="page-subtitle"/>
                         </VBox>
                         <Region HBox.hgrow="ALWAYS"/>
                         <HBox alignment="CENTER" spacing="8.0" styleClass="language-chip">
@@ -83,7 +83,7 @@
                                     <Label text="Compte chèque particulier" styleClass="account-title-light"/>
                                 </VBox>
                                 <Region HBox.hgrow="ALWAYS"/>
-                                <Label text="ACTIF" styleClass="status-pill-light"/>
+                                <Label fx:id="currentStatusLabel" text="ACTIF" styleClass="status-pill-light"/>
                             </HBox>
                             <VBox spacing="4.0">
                                 <Label text="SOLDE DISPONIBLE" styleClass="balance-caption-light"/>
@@ -97,7 +97,7 @@
                             </HBox>
                         </VBox>
 
-                        <VBox prefWidth="285.0" minWidth="245.0" spacing="17.0" styleClass="account-card-secondary">
+                        <VBox fx:id="savingsCard" prefWidth="285.0" minWidth="245.0" spacing="17.0" styleClass="account-card-secondary">
                             <HBox alignment="CENTER_LEFT" spacing="10.0">
                                 <StackPane prefWidth="40.0" prefHeight="40.0" styleClass="account-icon-teal">
                                     <Label text="◌" styleClass="account-icon-glyph-teal"/>
@@ -107,11 +107,11 @@
                                     <Label text="Compte sur carnet" styleClass="account-title"/>
                                 </VBox>
                                 <Region HBox.hgrow="ALWAYS"/>
-                                <Label text="ACTIF" styleClass="status-pill-teal"/>
+                                <Label fx:id="savingsStatusLabel" text="ACTIF" styleClass="status-pill-teal"/>
                             </HBox>
                             <VBox spacing="5.0">
-                                <Label text="120 000,00 MAD" styleClass="balance-value"/>
-                                <Label text="RIB : 0117 ... 9876" styleClass="rib-caption"/>
+                                <Label fx:id="savingsBalanceLabel" text="—" styleClass="balance-value"/>
+                                <Label fx:id="savingsRibLabel" text="RIB : —" styleClass="rib-caption"/>
                             </VBox>
                             <Button text="Effectuer un virement" onAction="#onTransactionsClicked" maxWidth="Infinity" styleClass="primary-action"/>
                         </VBox>
@@ -127,11 +127,11 @@
                         <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="activity-header">
                             <Label text="VOS DERNIÈRES OPÉRATIONS" styleClass="table-heading"/>
                             <Region HBox.hgrow="ALWAYS"/>
-                            <Label text="3 opérations" styleClass="muted-caption"/>
+                            <Label fx:id="transactionCountLabel" text="0 opération" styleClass="muted-caption"/>
                         </HBox>
-                        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="activity-row">
+                        <HBox fx:id="activityRow1" alignment="CENTER_LEFT" spacing="12.0" styleClass="activity-row">
                             <StackPane prefWidth="36.0" prefHeight="36.0" styleClass="transaction-icon">
-                                <Label text="↗" styleClass="transaction-icon-glyph"/>
+                                <Label fx:id="opIcon1" text="↗" styleClass="transaction-icon-glyph"/>
                             </StackPane>
                             <VBox spacing="3.0">
                                 <Label fx:id="opLabel1" text="Virement vers bénéficiaire" styleClass="transaction-title"/>
@@ -140,9 +140,9 @@
                             <Region HBox.hgrow="ALWAYS"/>
                             <Label fx:id="opAmount1" text="- 500,00 MAD" styleClass="transaction-amount"/>
                         </HBox>
-                        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="activity-row">
+                        <HBox fx:id="activityRow2" alignment="CENTER_LEFT" spacing="12.0" styleClass="activity-row">
                             <StackPane prefWidth="36.0" prefHeight="36.0" styleClass="transaction-icon">
-                                <Label text="↗" styleClass="transaction-icon-glyph"/>
+                                <Label fx:id="opIcon2" text="↗" styleClass="transaction-icon-glyph"/>
                             </StackPane>
                             <VBox spacing="3.0">
                                 <Label fx:id="opLabel2" text="Virement vers bénéficiaire" styleClass="transaction-title"/>
@@ -151,9 +151,9 @@
                             <Region HBox.hgrow="ALWAYS"/>
                             <Label fx:id="opAmount2" text="- 1 200,00 MAD" styleClass="transaction-amount"/>
                         </HBox>
-                        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="activity-row-last">
+                        <HBox fx:id="activityRow3" alignment="CENTER_LEFT" spacing="12.0" styleClass="activity-row-last">
                             <StackPane prefWidth="36.0" prefHeight="36.0" styleClass="transaction-icon-card">
-                                <Label text="▤" styleClass="transaction-icon-glyph"/>
+                                <Label fx:id="opIcon3" text="▤" styleClass="transaction-icon-glyph"/>
                             </StackPane>
                             <VBox spacing="3.0">
                                 <Label fx:id="opLabel3" text="Paiement par carte" styleClass="transaction-title"/>
@@ -169,17 +169,17 @@
                             <HBox alignment="CENTER_LEFT" spacing="8.0">
                                 <Label text="Demandes en cours" styleClass="info-title"/>
                                 <Region HBox.hgrow="ALWAYS"/>
-                                <Label text="0" styleClass="count-badge"/>
+                                <Label fx:id="pendingCountLabel" text="0" styleClass="count-badge"/>
                             </HBox>
-                            <Label text="Aucun virement en attente pour le moment." wrapText="true" styleClass="info-description"/>
+                            <Label fx:id="pendingMessageLabel" text="Aucun virement en attente pour le moment." wrapText="true" styleClass="info-description"/>
                         </VBox>
                         <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="info-panel">
                             <HBox alignment="CENTER_LEFT" spacing="8.0">
                                 <Label text="Notifications" styleClass="info-title"/>
                                 <Region HBox.hgrow="ALWAYS"/>
-                                <Label text="À jour" styleClass="notification-badge"/>
+                                <Label fx:id="notificationBadgeLabel" text="À jour" styleClass="notification-badge"/>
                             </HBox>
-                            <Label text="Vous êtes à jour. Aucune nouvelle notification." wrapText="true" styleClass="info-description"/>
+                            <Label fx:id="notificationMessageLabel" text="Vous êtes à jour. Aucune nouvelle notification." wrapText="true" styleClass="info-description"/>
                         </VBox>
                     </HBox>
                 </VBox>
