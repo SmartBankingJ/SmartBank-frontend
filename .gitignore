@@ -20,3 +20,9 @@ tmp/
 
 # Personal generated previews are not source assets.
 /output/
+
+# Local secrets, archives and DB binaries
+.env
+*.local.properties
+mariadb*
+*.zip

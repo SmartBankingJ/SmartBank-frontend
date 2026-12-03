@@ -1,0 +1,235 @@
+.chat-root {
+    -fx-background-color: #f3f7fa;
+    -fx-font-family: "Segoe UI", "Tahoma", sans-serif;
+}
+
+.chat-sidebar {
+    -fx-background-color: linear-gradient(to bottom, #0b3c6d, #07284a);
+    -fx-padding: 22 18 20 18;
+}
+
+.brand-mark {
+    -fx-background-color: #00a896;
+    -fx-background-radius: 10;
+}
+
+.brand-mark-letter {
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.brand-name {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.brand-caption {
+    -fx-text-fill: #9bd6d0;
+    -fx-font-size: 10px;
+}
+
+.sidebar-heading {
+    -fx-text-fill: #8bb3d9;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 0 0 2;
+}
+
+.nav-button {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-text-fill: #e8f1f8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+}
+
+.new-chat-button {
+    -fx-background-color: #00a896;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+.new-chat-button:hover {
+    -fx-background-color: #028f80;
+}
+
+.history-list {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+}
+
+.history-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #dce9f5;
+    -fx-padding: 8 10 8 10;
+    -fx-font-size: 12px;
+}
+
+.history-list .list-cell:selected {
+    -fx-background-color: rgba(0, 168, 150, 0.35);
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+}
+
+.logout-button {
+    -fx-background-color: #d62828;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-cursor: hand;
+}
+
+.chat-main {
+    -fx-background-color: #f3f7fa;
+}
+
+.chat-header {
+    -fx-background-color: white;
+    -fx-padding: 16 24 14 24;
+    -fx-border-color: #e1e9f0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.chat-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b3c6d;
+}
+
+.chat-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #5c7080;
+}
+
+.chat-status {
+    -fx-font-size: 11px;
+    -fx-text-fill: #007f73;
+}
+
+.lang-badge {
+    -fx-background-color: #e6f6f4;
+    -fx-text-fill: #007f73;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 12;
+}
+
+.messages-scroll {
+    -fx-background-color: transparent;
+    -fx-background: #f3f7fa;
+}
+
+.messages-container {
+    -fx-padding: 18 22 18 22;
+    -fx-background-color: #f3f7fa;
+}
+
+.bubble-user {
+    -fx-background-color: #0b3c6d;
+    -fx-background-radius: 14 14 2 14;
+    -fx-padding: 12 15 12 15;
+}
+
+.bubble-user-text {
+    -fx-text-fill: white;
+    -fx-font-size: 13.5px;
+}
+
+.bubble-assistant {
+    -fx-background-color: white;
+    -fx-background-radius: 14 14 14 2;
+    -fx-border-color: #dce6ef;
+    -fx-border-radius: 14 14 14 2;
+    -fx-padding: 12 15 12 15;
+}
+
+.bubble-assistant-text {
+    -fx-text-fill: #1c2b36;
+    -fx-font-size: 13.5px;
+}
+
+.bubble-error {
+    -fx-background-color: #fff0f0;
+    -fx-border-color: #f5b7b1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+}
+
+.bubble-error-text {
+    -fx-text-fill: #922b21;
+    -fx-font-size: 13px;
+}
+
+.refs-box {
+    -fx-background-color: #f4f9fb;
+    -fx-border-color: #d6e8ee;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10 8 10;
+}
+
+.refs-heading {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b3c6d;
+}
+
+.refs-item {
+    -fx-font-size: 11px;
+    -fx-text-fill: #35586c;
+}
+
+.input-bar {
+    -fx-background-color: white;
+    -fx-padding: 12 22 14 22;
+    -fx-border-color: #00a896;
+    -fx-border-width: 2 0 0 0;
+}
+
+.chat-input {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #0b3c6d;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1c2b36;
+}
+
+.send-button {
+    -fx-background-color: #00a896;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+}
+
+.send-button:hover {
+    -fx-background-color: #028f80;
+}
+
+.cancel-button {
+    -fx-background-color: #e0e7ee;
+    -fx-text-fill: #243b53;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-cursor: hand;
+}

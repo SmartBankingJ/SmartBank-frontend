@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ma.bankdirect.controller.chat.ChatController"
+            prefWidth="1180.0" prefHeight="780.0"
+            styleClass="chat-root" stylesheets="@chat.css">
+
+    <left>
+        <VBox prefWidth="265.0" minWidth="240.0" spacing="14.0" styleClass="chat-sidebar">
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <StackPane prefWidth="40.0" prefHeight="40.0" styleClass="brand-mark">
+                    <Label text="S" styleClass="brand-mark-letter"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label text="SMARTBANKING" styleClass="brand-name"/>
+                    <Label text="ASSISTANT IA BANCAIRE" styleClass="brand-caption"/>
+                </VBox>
+            </HBox>
+
+            <Button text="←  Retour au tableau de bord" onAction="#onBackToDashboard" maxWidth="Infinity" styleClass="nav-button"/>
+            <Button text="+  Nouvelle conversation" onAction="#onNewConversation" maxWidth="Infinity" styleClass="new-chat-button"/>
+
+            <Label text="HISTORIQUE" styleClass="sidebar-heading"/>
+            <ListView fx:id="conversationListView" VBox.vgrow="ALWAYS" styleClass="history-list"/>
+
+            <Button text="⇥  Se déconnecter" onAction="#onLogout" maxWidth="Infinity" styleClass="logout-button"/>
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane styleClass="chat-main">
+            <top>
+                <VBox spacing="6.0" styleClass="chat-header">
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <VBox spacing="2.0">
+                            <Label fx:id="conversationTitleLabel" text="SmartBanking — Assistant Bancaire" styleClass="chat-title"/>
+                            <Label text="Conseiller virtuel SmartBanking · Réponses en français, arabe et anglais" styleClass="chat-subtitle"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="FR · AR · EN" styleClass="lang-badge"/>
+                    </HBox>
+                    <Label fx:id="statusLabel" text="Prêt" styleClass="chat-status"/>
+                </VBox>
+            </top>
+
+            <center>
+                <ScrollPane fx:id="messagesScrollPane" fitToWidth="true" hbarPolicy="NEVER" minHeight="0.0" prefHeight="200.0" styleClass="messages-scroll">
+                    <content>
+                        <VBox fx:id="messagesBox" spacing="10.0" styleClass="messages-container"/>
+                    </content>
+                </ScrollPane>
+            </center>
+
+            <bottom>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" minHeight="70.0" prefHeight="70.0" styleClass="input-bar">
+                    <TextField fx:id="inputField" HBox.hgrow="ALWAYS" minHeight="42.0" prefHeight="42.0"
+                               promptText="Écrivez votre message ici (FR, AR, EN) puis appuyez sur Entrée..."
+                               onKeyPressed="#onInputKeyPressed" styleClass="chat-input"/>
+                    <Button fx:id="cancelButton" text="Annuler" minHeight="42.0" onAction="#onCancelRequest" styleClass="cancel-button"/>
+                    <Button fx:id="sendButton" text="Envoyer" minHeight="42.0" onAction="#onSend" styleClass="send-button"/>
+                </HBox>
+            </bottom>
+        </BorderPane>
+    </center>
+</BorderPane>

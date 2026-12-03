@@ -31,8 +31,8 @@ public class App extends Application {
         scene = new Scene(loadFXML("primary"), 1180, 780);
         scene.getStylesheets().add(App.class.getResource("/com/bankapp/auth.css").toExternalForm());
         stage.setTitle("SmartBanking — Espace client");
-        stage.setMinWidth(1000);
-        stage.setMinHeight(720);
+        stage.setMinWidth(900);
+        stage.setMinHeight(600);
         stage.setScene(scene);
         scene.addEventFilter(KeyEvent.ANY, event -> SessionManager.get().activity());
         scene.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> SessionManager.get().activity());
@@ -43,7 +43,7 @@ public class App extends Application {
     }
 
     public static void setRoot(String fxml) throws IOException {
-        if (fxml.contains("dashboard") && !SessionManager.get().isLoggedIn())
+        if ((fxml.contains("dashboard") || fxml.contains("chat")) && !SessionManager.get().isLoggedIn())
             throw new IOException("Aucune session authentifiée");
         scene.setRoot(loadFXML(fxml));
     }

@@ -131,7 +131,13 @@ public class DashboardController {
                 +(advisor.email().isBlank()?"":"\nEmail : "+advisor.email());
         showMessage("Mon conseiller",details);
     }
-    @FXML private void onLiveChatClicked() { showMessage("Live Chat","Le service de chat n’est pas encore connecté au backend."); }
+    @FXML private void onLiveChatClicked() {
+        try {
+            App.setRoot("fxml/chat/chat");
+        } catch (Exception e) {
+            showMessage("Live Chat", "Impossible d'ouvrir l'assistant SmartBanking.");
+        }
+    }
     @FXML private void onSituationClicked() { showMessage("Ma situation","Les comptes et soldes affichés proviennent du backend."); }
     @FXML private void onTransactionsClicked() { showMessage("Transactions","L’historique complet des opérations sera ajouté dans une prochaine étape."); }
     @FXML private void onProductsClicked() { showMessage("Mes produits","La liste des produits sera ajoutée dans une prochaine étape."); }
