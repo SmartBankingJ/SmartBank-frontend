@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ma.bankdirect.controller.products.ProductsController"
+            fx:id="productsRoot"
+            prefWidth="1180.0" prefHeight="780.0" minWidth="1000.0" minHeight="720.0"
+            styleClass="dashboard-root" stylesheets="@dashboard.css">
+    <left>
+        <VBox prefWidth="250.0" minWidth="230.0" spacing="22.0" styleClass="sidebar">
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="brand-block">
+                <StackPane prefWidth="46.0" prefHeight="46.0" styleClass="brand-mark">
+                    <Label text="S" styleClass="brand-mark-letter"/>
+                </StackPane>
+                <VBox spacing="3.0">
+                    <Label text="SMARTBANKING" styleClass="brand-name"/>
+                    <Label text="VOTRE ESPACE BANCAIRE" styleClass="brand-caption"/>
+                </VBox>
+            </HBox>
+
+            <Label text="MENU PRINCIPAL" styleClass="sidebar-heading"/>
+            <VBox spacing="7.0">
+                <Button text="⌂   Accueil" onAction="#onDashboardClicked" maxWidth="Infinity" styleClass="nav-button"/>
+                <Button text="◫   Ma situation" onAction="#onSituationClicked" maxWidth="Infinity" styleClass="nav-button"/>
+                <Button text="⇄   Transactions" onAction="#onTransactionsClicked" maxWidth="Infinity" styleClass="nav-button"/>
+                <Button text="▤   Menu" onAction="#onProductsClicked" maxWidth="Infinity" styleClass="nav-button-active"/>
+                <Button text="⚙   Paramètres" onAction="#onSettingsClicked" maxWidth="Infinity" styleClass="nav-button"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox spacing="12.0" styleClass="sidebar-bottom">
+                <VBox spacing="8.0" styleClass="advisor-card">
+                    <Label text="VOTRE CONSEILLÈRE" styleClass="advisor-heading"/>
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <StackPane prefWidth="34.0" prefHeight="34.0" styleClass="advisor-avatar">
+                            <Label text="M" styleClass="advisor-avatar-letter"/>
+                        </StackPane>
+                        <VBox spacing="2.0">
+                            <Label text="Conseiller" styleClass="advisor-name"/>
+                            <Label text="À votre écoute" styleClass="advisor-caption"/>
+                        </VBox>
+                    </HBox>
+                    <Button text="Démarrer le chat" onAction="#onChatClicked" maxWidth="Infinity" styleClass="chat-button"/>
+                </VBox>
+                <Button text="⇥   Se déconnecter" onAction="#onLogout" maxWidth="Infinity" styleClass="logout-button"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane styleClass="products-main">
+            <top>
+                <BorderPane styleClass="product-toolbar">
+                    <left>
+                        <Button fx:id="backButton" text="‹  Retour" onAction="#onBack" styleClass="product-toolbar-back"/>
+                    </left>
+                    <center>
+                        <Label fx:id="pageTitle" text="Plus de fonctionnalités" styleClass="product-toolbar-title"/>
+                    </center>
+                    <right>
+                        <StackPane>
+                            <HBox fx:id="mainToolbarActions" alignment="CENTER_RIGHT" spacing="10.0">
+                                <Button text="⚙" onAction="#onSettingsClicked" styleClass="product-toolbar-action"/>
+                                <Button text="⏻" onAction="#onLogout" styleClass="product-toolbar-action"/>
+                            </HBox>
+                            <HBox fx:id="childToolbarActions" alignment="CENTER_RIGHT" spacing="10.0">
+                                <Button fx:id="ribShortcutButton" text="RIB" onAction="#onRibShortcut" styleClass="product-toolbar-action"/>
+                                <Button text="☏" onAction="#onChatClicked" styleClass="product-toolbar-action"/>
+                            </HBox>
+                        </StackPane>
+                    </right>
+                </BorderPane>
+            </top>
+            <center>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="product-content-scroll">
+                    <content>
+                        <StackPane fx:id="pageHost" alignment="TOP_CENTER" styleClass="product-page-host"/>
+                    </content>
+                </ScrollPane>
+            </center>
+            <bottom>
+                <HBox fx:id="actionBar" alignment="CENTER" spacing="12.0" styleClass="product-action-bar"
+                      visible="false" managed="false"/>
+            </bottom>
+        </BorderPane>
+    </center>
+</BorderPane>
