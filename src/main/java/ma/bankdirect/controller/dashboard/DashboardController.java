@@ -134,7 +134,10 @@ public class DashboardController {
     @FXML private void onLiveChatClicked() { showMessage("Live Chat","Le service de chat n’est pas encore connecté au backend."); }
     @FXML private void onSituationClicked() { showMessage("Ma situation","Les comptes et soldes affichés proviennent du backend."); }
     @FXML private void onTransactionsClicked() { showMessage("Transactions","L’historique complet des opérations sera ajouté dans une prochaine étape."); }
-    @FXML private void onProductsClicked() { showMessage("Mes produits","La liste des produits sera ajoutée dans une prochaine étape."); }
+    @FXML private void onProductsClicked() {
+        try { App.setRoot("dashboard/products"); }
+        catch (java.io.IOException e) { showMessage("Mes produits", "Impossible d'ouvrir cette rubrique."); }
+    }
 
     @FXML private void onMenuClicked() {
         String token=SessionManager.get().token();

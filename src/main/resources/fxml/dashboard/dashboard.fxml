@@ -31,7 +31,7 @@
                 <Button text="⌂   Accueil" maxWidth="Infinity" styleClass="nav-button-active"/>
                 <Button text="◫   Ma situation" onAction="#onSituationClicked" maxWidth="Infinity" styleClass="nav-button"/>
                 <Button text="⇄   Transactions" onAction="#onTransactionsClicked" maxWidth="Infinity" styleClass="nav-button"/>
-                <Button text="▤   Mes produits" onAction="#onProductsClicked" maxWidth="Infinity" styleClass="nav-button"/>
+                <Button text="▤   Menu" onAction="#onProductsClicked" maxWidth="Infinity" styleClass="nav-button"/>
                 <Button text="⚙   Paramètres" onAction="#onMenuClicked" maxWidth="Infinity" styleClass="nav-button"/>
             </VBox>
 
