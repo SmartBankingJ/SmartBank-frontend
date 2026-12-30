@@ -43,7 +43,8 @@ public class App extends Application {
     }
 
     public static void setRoot(String fxml) throws IOException {
-        if ((fxml.contains("dashboard") || fxml.contains("chat")) && !SessionManager.get().isLoggedIn())
+        if ((fxml.contains("dashboard") || fxml.contains("chat") || fxml.contains("transactions"))
+                && !SessionManager.get().isLoggedIn())
             throw new IOException("Aucune session authentifiée");
         scene.setRoot(loadFXML(fxml));
     }

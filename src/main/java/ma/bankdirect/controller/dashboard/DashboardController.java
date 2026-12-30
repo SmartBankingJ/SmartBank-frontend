@@ -139,7 +139,13 @@ public class DashboardController {
         }
     }
     @FXML private void onSituationClicked() { showMessage("Ma situation","Les comptes et soldes affichés proviennent du backend."); }
-    @FXML private void onTransactionsClicked() { showMessage("Transactions","L’historique complet des opérations sera ajouté dans une prochaine étape."); }
+    @FXML private void onTransactionsClicked() {
+        try {
+            App.setRoot("fxml/transactions/transactions");
+        } catch (Exception e) {
+            showMessage("Transactions", "Impossible d'ouvrir la page des virements et transactions.");
+        }
+    }
     @FXML private void onProductsClicked() { showMessage("Mes produits","La liste des produits sera ajoutée dans une prochaine étape."); }
 
     @FXML private void onMenuClicked() {
